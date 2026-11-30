@@ -3,6 +3,7 @@
 project( libIGES CXX C )
 
 cmake_minimum_required( VERSION 3.0 FATAL_ERROR )
+include( GNUInstallDirs )
 
 set( CMAKE_VERBOSE_MAKEFILE ON )
 
@@ -140,8 +141,8 @@ if( ${CMAKE_SYSTEM_NAME} STREQUAL "Windows" )
         set( LIBIGES_BINDIR bin )    
     endif(${CONDA_BUILD})
 else()
-    set( LIBIGES_LIBDIR lib )
-    set( LIBIGES_BINDIR bin )
+    set( LIBIGES_LIBDIR ${CMAKE_INSTALL_LIBDIR} )
+    set( LIBIGES_BINDIR ${CMAKE_INSTALL_BINDIR} )
 endif()
 
 add_subdirectory( src )

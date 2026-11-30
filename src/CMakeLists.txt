@@ -99,6 +99,10 @@ if( STATIC_IGES )
 
 else()
     add_library( iges SHARED ${IGES_SOURCES} )
+    set_target_properties( iges PROPERTIES
+        VERSION ${LIBIGES_VERSION_MAJOR}.${LIBIGES_VERSION_MINOR}
+        SOVERSION ${LIBIGES_VERSION_MAJOR}
+    )
     set( IGES_LIBS iges )
 endif()
 
